@@ -2,13 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const projects = [
-  {
-    title: "E-Commerce Shoe Platform",
-    description:
-      "Step into style and comfort with our premium collection of shoes for every occasion.",
-    image: "/Images/Project1.png",
-    link: "https://nike-shoe-website-seven.vercel.app/",
-  },
+  
   {
     title: "Trainer",
     description:
