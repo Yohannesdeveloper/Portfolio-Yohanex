@@ -1,0 +1,25 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useEffect, useState } from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Portfolio from "./components/Portfolio";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import Testimonials from "./components/Testimonials";
+import Pricing from "./components/Pricing";
+import Achievements from "./components/Achievements";
+const App = () => {
+    const [darkMode, setDarkMode] = useState(true);
+    useEffect(() => {
+        const root = window.document.documentElement;
+        if (darkMode) {
+            root.classList.add("dark");
+        }
+        else {
+            root.classList.remove("dark");
+        }
+    }, [darkMode]);
+    return (_jsxs("div", { className: "min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors duration-500 pt-16", children: [_jsx(Navbar, { darkMode: darkMode, toggleDarkMode: () => setDarkMode(!darkMode) }), _jsx("section", { id: "home", className: "scroll-mt-16", children: _jsx(Hero, {}) }), _jsx("section", { id: "about", className: "scroll-mt-16", children: _jsx(About, {}) }), _jsx("section", { id: "achievments", className: "scroll-mt-16", children: _jsx(Achievements, {}) }), _jsx("section", { id: "portfolio", className: "scroll-mt-16", children: _jsx(Portfolio, {}) }), _jsx("section", { id: "pricing", className: "scroll-mt-16", children: _jsx(Pricing, {}) }), _jsx("section", { id: "Testimonials", className: "scroll-mt-16", children: _jsx(Testimonials, {}) }), _jsx("section", { id: "contact", className: "scroll-mt-16", children: _jsx(Contact, {}) }), _jsx("section", { id: "footer", className: "scroll-mt-16", children: _jsx(Footer, {}) })] }));
+};
+export default App;
