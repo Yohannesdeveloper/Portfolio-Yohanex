@@ -86,7 +86,7 @@ const Achievements: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.2, duration: 0.6 }}
             whileHover={{ scale: 1.05, rotate: -1 }}
-            className="bg-white dark:bg-gray-900 shadow-xl rounded-2xl overflow-hidden transform transition duration-500 group cursor-pointer relative"
+            className="bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 shadow-xl rounded-2xl overflow-hidden transform transition duration-500 group cursor-pointer relative"
             onClick={() => setSelected(cert.image)}
           >
             {/* Certificate Image */}
@@ -123,7 +123,7 @@ const Achievements: React.FC = () => {
           <motion.div
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
-            className="relative max-w-4xl w-[90%] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative max-w-4xl w-[90%] bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden"
           >
             <button
               onClick={() => setSelected(null)}

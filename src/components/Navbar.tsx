@@ -19,7 +19,7 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
   };
 
   return (
-    <nav className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-6xl bg-white/70 dark:bg-black/50 backdrop-blur-md border border-gray-200/60 dark:border-white/10 text-black dark:text-white rounded-2xl shadow-lg z-30 transition duration-300">
+    <nav className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-6xl bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 text-black dark:text-white rounded-2xl shadow-lg z-30 transition duration-300">
       <div className="px-4 md:px-10 flex justify-between items-center h-[84px]">
         {/* Logo */}
         <div className="text-1xl font-bold">

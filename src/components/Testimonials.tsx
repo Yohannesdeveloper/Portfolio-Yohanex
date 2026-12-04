@@ -57,7 +57,7 @@ const Testimonials: React.FC = () => {
                 rotateY: -6,
                 boxShadow: "0px 20px 50px rgba(236, 72, 153, 0.4)",
               }}
-              className="p-6 rounded-2xl bg-white/70 dark:bg-black/70 backdrop-blur-md shadow-xl border border-gray-200/30 dark:border-gray-700/30 transition-all duration-500 hover:border-pink-500/60 hover:dark:border-purple-500/60"
+              className="p-6 rounded-2xl bg-transparent backdrop-blur-md backdrop-saturate-150 shadow-xl border border-white/25 dark:border-white/15 transition-all duration-500 hover:border-pink-500/60 hover:dark:border-purple-500/60"
             >
               <p className="italic text-gray-700 dark:text-gray-300 mb-6 transition-colors duration-500 group-hover:text-black dark:group-hover:text-white">
                 “{t.quote}”

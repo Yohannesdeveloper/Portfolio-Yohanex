@@ -165,7 +165,7 @@ const Pricing: React.FC = () => {
                 scale: 1.04,
                 boxShadow: "0px 20px 50px rgba(236, 72, 153, 0.3)",
               }}
-              className={`relative flex flex-col p-6 rounded-2xl bg-white/70 dark:bg-black/70 backdrop-blur-md shadow-xl border ${pkg.border} transition-all duration-500`}
+              className={`relative flex flex-col p-6 rounded-2xl bg-transparent backdrop-blur-md backdrop-saturate-150 shadow-xl border ${pkg.border} transition-all duration-500`}
             >
               {/* Icon */}
               <div
@@ -239,7 +239,7 @@ const Pricing: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
                 whileHover={{ scale: 1.05 }}
-                className="flex flex-col items-center p-6 rounded-2xl bg-white/70 dark:bg-black/70 backdrop-blur-md shadow-xl border border-gray-200/30 dark:border-gray-700/30 hover:border-pink-500/60 hover:dark:border-purple-500/60 transition-all duration-500"
+                className="flex flex-col items-center p-6 rounded-2xl bg-transparent backdrop-blur-md backdrop-saturate-150 shadow-xl border border-white/25 dark:border-white/15 hover:border-pink-500/60 hover:dark:border-purple-500/60 transition-all duration-500"
               >
                 <FaWrench className="text-3xl text-pink-500 dark:text-cyan-400 mb-3" />
                 <h4 className="text-xl font-bold mb-1">{m.plan}</h4>
@@ -273,7 +273,7 @@ const Pricing: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
                 whileHover={{ scale: 1.03 }}
-                className="flex items-center gap-4 p-4 rounded-xl bg-white/60 dark:bg-neutral-900/60 backdrop-blur-md border border-gray-200/30 dark:border-white/10 shadow-md hover:border-pink-400/50 hover:dark:border-cyan-400/50 transition-all duration-300"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 shadow-md hover:border-pink-400/50 hover:dark:border-cyan-400/50 transition-all duration-300"
               >
                 <div className="text-2xl text-pink-500 dark:text-cyan-400 shrink-0">
                   {p.icon}

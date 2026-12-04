@@ -149,7 +149,7 @@ const Portfolio: React.FC = () => {
           <motion.div
             key={index}
             whileHover={{ scale: 1.05, rotate: -1 }}
-            className="bg-white/30 dark:bg-white/5 backdrop-blur-lg border border-gray-300 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 group relative flex flex-col h-full"
+            className="bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 group relative flex flex-col h-full"
           >
             <div className="overflow-hidden h-56 md:h-64">
               <a href={project.link} target="_blank" rel="noopener noreferrer">
@@ -198,7 +198,7 @@ const Portfolio: React.FC = () => {
               href={thumb.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group block rounded-lg overflow-hidden bg-white/30 dark:bg-white/5 border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-lg transition-transform duration-200 h-48 sm:h-56 md:h-64"
+              className="relative group block rounded-2xl overflow-hidden bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 shadow-sm hover:shadow-lg transition-transform duration-200 h-48 sm:h-56 md:h-64"
               title={thumb.alt}
             >
               <img
@@ -244,7 +244,7 @@ const Portfolio: React.FC = () => {
               href={card.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group block rounded-2xl overflow-hidden bg-white/30 dark:bg-white/5 border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-lg transition-transform duration-200 aspect-[3/4]"
+              className="relative group block rounded-2xl overflow-hidden bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 shadow-sm hover:shadow-lg transition-transform duration-200 aspect-[3/4]"
               title={card.alt}
             >
               <img

@@ -83,14 +83,14 @@ const Contact: React.FC = () => {
           {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 bg-white/40 dark:bg-white/5 backdrop-blur-md p-8 rounded-xl border border-gray-200 dark:border-white/10 shadow-xl"
+            className="space-y-4 bg-transparent backdrop-blur-md backdrop-saturate-150 p-8 rounded-2xl border border-white/25 dark:border-white/15 shadow-xl"
           >
             <input
               type="text"
               placeholder="Your Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+              className="w-full px-4 py-3 rounded-xl border border-white/25 dark:border-white/15 bg-transparent backdrop-blur-sm text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
               required
               disabled={status === "sending"}
             />
@@ -99,7 +99,7 @@ const Contact: React.FC = () => {
               placeholder="Your Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+              className="w-full px-4 py-3 rounded-xl border border-white/25 dark:border-white/15 bg-transparent backdrop-blur-sm text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
               required
               disabled={status === "sending"}
             />
@@ -108,7 +108,7 @@ const Contact: React.FC = () => {
               placeholder="Your Message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full px-4 py-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-black text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
+              className="w-full px-4 py-3 rounded-xl border border-white/25 dark:border-white/15 bg-transparent backdrop-blur-sm text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-cyan-400"
               required
               disabled={status === "sending"}
             />

@@ -113,7 +113,7 @@ const About: React.FC = () => {
               <motion.div
                 key={i}
                 whileHover={{ scale: 1.05 }}
-                className="p-6 bg-white dark:bg-neutral-900 border dark:border-white/10 rounded-xl shadow-xl flex items-center space-x-4 transition-all"
+                className="p-6 bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 rounded-2xl shadow-xl flex items-center space-x-4 transition-all"
               >
                 <div className="text-3xl text-pink-500 dark:text-cyan-400">
                   {skill.icon}
@@ -137,7 +137,7 @@ const About: React.FC = () => {
           transition={{ duration: 1 }}
         >
           <h3 className="text-3xl font-bold mb-4">🎓 Education</h3>
-          <div className="space-y-4 bg-white/40 dark:bg-white/5 backdrop-blur-md p-8 rounded-xl border border-gray-200 dark:border-white/10 shadow-xl">
+          <div className="space-y-4 bg-transparent backdrop-blur-md backdrop-saturate-150 p-8 rounded-2xl border border-white/25 dark:border-white/15 shadow-xl">
             <p className="font-semibold text-lg">BSc in Computer Science</p>
             <p className="text-sm text-gray-700 dark:text-gray-400">
               Ambo University | Expected Graduation: 2026 | GPA: 3.06
@@ -169,7 +169,7 @@ const About: React.FC = () => {
           transition={{ duration: 1 }}
         >
           <h3 className="text-3xl font-bold mb-4">💼 Experience</h3>
-          <div className="space-y-4 bg-white/40 dark:bg-white/5 backdrop-blur-md p-8 rounded-xl border border-gray-200 dark:border-white/10 shadow-xl">
+          <div className="space-y-4 bg-transparent backdrop-blur-md backdrop-saturate-150 p-8 rounded-2xl border border-white/25 dark:border-white/15 shadow-xl">
             <p className="font-semibold text-lg">
               🚀 Academic Background & Accomplished Projects
             </p>
