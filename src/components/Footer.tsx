@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-tr from-black via-gray-900 to-black dark:from-white dark:via-gray-100 dark:to-white text-white dark:text-black pt-16 pb-6 relative overflow-hidden">
+    <footer className="bg-gradient-to-tr from-black via-gray-900 to-black dark:from-white dark:via-gray-100 dark:to-white text-white dark:text-black rounded-t-2xl pt-16 pb-6 relative overflow-hidden">
       {/* Top glowing line */}
       <div className="absolute top-0 left-1/2 w-[80%] h-[3px] bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 transform -translate-x-1/2 blur-md animate-pulse" />
 
