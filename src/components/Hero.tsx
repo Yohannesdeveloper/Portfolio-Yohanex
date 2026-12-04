@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Right Image Fully Visible and Reaching Right Edge */}
-      <div className="relative w-full md:w-1/2 h-[400px] md:h-screen overflow-hidden">
+      <div className="relative w-full md:w-1/2 h-[400px] md:h-screen overflow-hidden rounded-2xl">
         <img
           src="/Images/IMG_1529.JPG"
           alt="Profile Right"

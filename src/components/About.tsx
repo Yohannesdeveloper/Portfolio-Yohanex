@@ -54,7 +54,7 @@ const About: React.FC = () => {
       className="min-h-screen flex flex-col md:flex-row bg-white dark:bg-black text-black dark:text-white overflow-hidden"
     >
       {/* Sidebar */}
-      <aside className="md:w-1/4 bg-gradient-to-b from-pink-500 to-purple-500 dark:from-cyan-500 dark:to-blue-500 text-white p-8">
+      <aside className="md:w-1/4 bg-gradient-to-b from-pink-500 to-purple-500 dark:from-cyan-500 dark:to-blue-500 text-white p-8 rounded-2xl">
         <h2 className="text-3xl font-bold mb-6">About Me</h2>
         <ul className="space-y-4 text-sm">
           {["Who I Am", "Skills", "Education", "Experience"].map((section) => (

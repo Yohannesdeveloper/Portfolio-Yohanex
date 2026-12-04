@@ -19,8 +19,8 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
   };
 
   return (
-    <nav className="absolute top-0 left-0 w-full bg-white dark:bg-black text-black dark:text-white shadow-md z-20 transition duration-300">
-      <div className="max-w-6xl mx-auto px-2 md:px-12 flex justify-between items-center h-[84px]">
+    <nav className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-6xl bg-white/70 dark:bg-black/50 backdrop-blur-md border border-gray-200/60 dark:border-white/10 text-black dark:text-white rounded-2xl shadow-lg z-30 transition duration-300">
+      <div className="px-4 md:px-10 flex justify-between items-center h-[84px]">
         {/* Logo */}
         <div className="text-1xl font-bold">
           <button
@@ -82,7 +82,7 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white dark:bg-black px-4 pb-4">
+        <div className="md:hidden border-t border-gray-200/50 dark:border-white/10 px-6 py-4 rounded-b-2xl">
           <ul className="flex flex-col gap-4">
             {["Home", "About", "Achievments", "Portfolio", "Pricing", "Contact"].map(
               (link) => (
