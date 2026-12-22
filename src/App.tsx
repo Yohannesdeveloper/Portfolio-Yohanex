@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import TrustedBy from "./components/TrustedBy";
 import About from "./components/About";
 import Portfolio from "./components/Portfolio";
-import Achievments from "./components/Achievements";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Testimonials from "./components/Testimonials";
 import Pricing from "./components/Pricing";
 import Achievements from "./components/Achievements";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(true);
@@ -22,6 +27,28 @@ const App: React.FC = () => {
     }
   }, [darkMode]);
 
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(updateLenis);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors duration-500 pt-16">
       <Navbar
@@ -32,6 +59,8 @@ const App: React.FC = () => {
       <section id="home" className="scroll-mt-16">
         <Hero />
       </section>
+
+      <TrustedBy />
 
       <section id="about" className="scroll-mt-16">
         <About />

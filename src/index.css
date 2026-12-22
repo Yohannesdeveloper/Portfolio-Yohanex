@@ -4,3 +4,34 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 38s linear infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 38s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-ltr,
+.marquee-track:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}

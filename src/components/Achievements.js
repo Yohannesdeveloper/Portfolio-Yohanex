@@ -1,21 +1,30 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { FaAward } from "react-icons/fa";
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Award, Cpu, Eye, LayoutGrid, Megaphone, Palette, Trophy, X, } from "lucide-react";
+const CERT_TABS = [
+    { id: "All", label: "All", icon: LayoutGrid },
+    { id: "Tech", label: "Tech", icon: Cpu },
+    { id: "Design", label: "Design", icon: Palette },
+    { id: "Marketing", label: "Marketing", icon: Megaphone },
+    { id: "Hackathon", label: "Hackathon", icon: Trophy },
+];
 const certificates = [
     {
         id: 1,
-        title: "Artificial intelligence Fundamentals ",
+        title: "Artificial Intelligence Fundamentals",
         issuer: "Udacity",
         date: "2025",
         image: "/assets/Achievments/Ai.png",
+        category: "Tech",
     },
     {
         id: 2,
-        title: "Data analysis Fundamentals",
+        title: "Data Analysis Fundamentals",
         issuer: "Udacity",
         date: "2024",
         image: "/assets/Achievments/data analysis.png",
+        category: "Tech",
     },
     {
         id: 3,
@@ -23,20 +32,23 @@ const certificates = [
         issuer: "Udacity",
         date: "2024",
         image: "/assets/Achievments/programming fundamentals.png",
+        category: "Tech",
     },
     {
         id: 4,
-        title: " Digital Marketing Fundamentals",
+        title: "Digital Marketing Fundamentals",
         issuer: "Awaqi",
         date: "2024",
         image: "/assets/Achievments/Digital marketing.png",
+        category: "Marketing",
     },
     {
         id: 5,
-        title: "Introduction to Photoshop ",
+        title: "Introduction to Photoshop",
         issuer: "Awaqi",
         date: "2024",
         image: "/assets/Achievments/Photoshop.png",
+        category: "Design",
     },
     {
         id: 6,
@@ -44,6 +56,7 @@ const certificates = [
         issuer: "Awaqi",
         date: "2024",
         image: "/assets/Achievments/Professional english.png",
+        category: "Marketing",
     },
     {
         id: 7,
@@ -51,10 +64,36 @@ const certificates = [
         issuer: "Google Developer Student Clubs",
         date: "2025",
         image: "/assets/Achievments/Wellness hackathon.png",
+        category: "Hackathon",
     },
 ];
 const Achievements = () => {
+    const [activeCategory, setActiveCategory] = useState("All");
     const [selected, setSelected] = useState(null);
-    return (_jsxs("section", { id: "achievements", className: "py-20 px-6 md:px-16 bg-gradient-to-b from-black-50 via-white to-gray-100 dark:from-gray-900 dark:via-black dark:to-black-800 relative", children: [_jsxs(motion.div, { initial: { opacity: 0, y: -40 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8 }, className: "text-center mb-16", children: [_jsx("h2", { className: "text-4xl md:text-5xl font-extrabold tracking-tight text-black dark:text-cyan-400", children: "Achievements & Certifications" }), _jsx("p", { className: "text-gray-600 dark:text-gray-300 mt-4 text-lg", children: "A showcase of my proudest milestones and credentials \uD83C\uDFC6" })] }), _jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 relative z-10", children: certificates.map((cert, index) => (_jsxs(motion.div, { initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1 }, transition: { delay: index * 0.2, duration: 0.6 }, whileHover: { scale: 1.05, rotate: -1 }, className: "bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 shadow-xl rounded-2xl overflow-hidden transform transition duration-500 group cursor-pointer relative", onClick: () => setSelected(cert.image), children: [_jsx("img", { src: cert.image, alt: cert.title, className: "w-full h-64 object-cover group-hover:scale-110 transition duration-500" }), _jsx("div", { className: "absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center", children: _jsxs("span", { className: "text-white font-semibold text-lg flex items-center gap-2", children: [_jsx(FaAward, { className: "text-yellow-400" }), "View Certificate"] }) }), _jsxs("div", { className: "p-6", children: [_jsx("h3", { className: "text-xl font-bold", children: cert.title }), _jsxs("p", { className: "text-gray-600 dark:text-gray-400 text-sm mt-2", children: [cert.issuer, " \u2022 ", cert.date] })] })] }, cert.id))) }), selected && (_jsx(motion.div, { className: "fixed inset-0 bg-black/80 flex items-center justify-center z-50", initial: { opacity: 0 }, animate: { opacity: 1 }, children: _jsxs(motion.div, { initial: { scale: 0.8 }, animate: { scale: 1 }, className: "relative max-w-4xl w-[90%] bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 rounded-2xl shadow-2xl overflow-hidden", children: [_jsx("button", { onClick: () => setSelected(null), className: "absolute top-3 right-3 bg-red-500 hover:bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition", children: "\u2715" }), _jsx("img", { src: selected, alt: "Certificate Preview", className: "w-full max-h-[85vh] object-contain" })] }) }))] }));
+    const filteredCertificates = useMemo(() => {
+        if (activeCategory === "All")
+            return certificates;
+        return certificates.filter((c) => c.category === activeCategory);
+    }, [activeCategory]);
+    useEffect(() => {
+        if (!selected)
+            return;
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape")
+                setSelected(null);
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [selected]);
+    const renderCertCard = (cert, key, extraClass = "") => (_jsxs("article", { onClick: () => setSelected(cert), className: `${extraClass} group relative flex flex-col rounded-2xl border border-black/10 dark:border-white/15 bg-white/85 dark:bg-zinc-900/70 backdrop-blur-md shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden cursor-pointer`, children: [_jsxs("div", { className: "relative aspect-[16/10] overflow-hidden bg-zinc-950", children: [_jsx("img", { src: cert.image, alt: cert.title, loading: "lazy", className: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" }), _jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-40 group-hover:opacity-85 transition-opacity duration-300" }), _jsx("span", { className: "absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white/95 backdrop-blur-md border border-white/15", children: cert.date }), _jsx("div", { className: "absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300", children: _jsxs("span", { className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-black text-xs font-semibold shadow-lg", children: [_jsx(Eye, { className: "w-3.5 h-3.5" }), "View Certificate"] }) })] }), _jsxs("div", { className: "p-5 flex-1 flex flex-col justify-between gap-2", children: [_jsx("h3", { className: "text-base sm:text-lg font-bold tracking-tight group-hover:text-pink-600 dark:group-hover:text-cyan-400 transition-colors line-clamp-1", children: cert.title }), _jsxs("p", { className: "text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1.5", children: [_jsx(Award, { className: "w-3.5 h-3.5 text-pink-500 dark:text-cyan-400 shrink-0" }), _jsx("span", { className: "truncate", children: cert.issuer })] })] }), _jsx("div", { className: "h-[2px] w-full bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-blue-500 dark:to-indigo-500 opacity-40 group-hover:opacity-100 transition-opacity duration-300" })] }, key));
+    return (_jsxs("section", { id: "achievements", className: "py-24 px-5 sm:px-8 md:px-14 lg:px-20 bg-white dark:bg-black text-black dark:text-white relative overflow-hidden", children: [_jsxs("div", { className: "max-w-7xl mx-auto relative z-10", children: [_jsxs(motion.div, { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 0.7 }, className: "text-center max-w-2xl mx-auto mb-12 space-y-3", children: [_jsx("h2", { className: "text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400", children: "Achievements & Certifications" }), _jsx("p", { className: "text-sm sm:text-base text-gray-600 dark:text-gray-400", children: "A showcase of my proudest milestones, technical certifications, and hackathon awards." })] }), _jsx("div", { className: "mb-14", children: _jsx("div", { className: "flex flex-wrap items-center justify-center gap-4 sm:gap-7 md:gap-10 border-b border-black/10 dark:border-white/10", children: CERT_TABS.map((tab) => {
+                                const Icon = tab.icon;
+                                const isActive = activeCategory === tab.id;
+                                return (_jsxs("button", { type: "button", onClick: () => setActiveCategory(tab.id), className: "group relative flex flex-col items-center gap-2.5 pb-4 px-2 cursor-pointer focus:outline-none", children: [_jsx("span", { className: `w-12 h-12 rounded-full flex items-center justify-center border transition-all duration-300 ${isActive
+                                                ? "bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-indigo-500/20 dark:from-cyan-400/25 dark:to-blue-500/25 border-pink-500/60 dark:border-cyan-400/60 text-pink-600 dark:text-cyan-300 shadow-lg shadow-pink-500/15 dark:shadow-cyan-500/20 scale-105"
+                                                : "border-black/15 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.03] text-gray-500 dark:text-gray-400 group-hover:border-black/35 dark:group-hover:border-white/35 group-hover:text-black dark:group-hover:text-white group-hover:scale-105"}`, children: _jsx(Icon, { className: "w-5 h-5" }) }), _jsx("span", { className: `text-xs sm:text-sm font-semibold tracking-tight transition-colors ${isActive
+                                                ? "text-pink-600 dark:text-cyan-400"
+                                                : "text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white"}`, children: tab.label }), isActive && (_jsx(motion.span, { layoutId: "certCategoryUnderline", transition: { type: "spring", stiffness: 400, damping: 32 }, className: "absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-pink-500 to-purple-600 dark:from-cyan-400 dark:to-blue-500" }))] }, tab.id));
+                            }) }) }), activeCategory === "All" ? (_jsx("div", { className: "[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]", children: _jsx("div", { className: "marquee-track overflow-hidden py-3", children: _jsx("div", { className: "flex w-max gap-6 animate-marquee-rtl", children: [...certificates, ...certificates].map((cert, idx) => renderCertCard(cert, `cert-${cert.id}-${idx}`, "w-[300px] sm:w-[350px] shrink-0")) }) }) })) : (_jsx(motion.div, { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.35 }, className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7", children: filteredCertificates.map((cert) => renderCertCard(cert, `filtered-${cert.id}`)) }, `cert-grid-${activeCategory}`))] }), _jsx(AnimatePresence, { children: selected && (_jsx(motion.div, { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, onClick: () => setSelected(null), className: "fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 z-50", children: _jsxs(motion.div, { initial: { opacity: 0, scale: 0.94, y: 16 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.95, y: 10 }, transition: { type: "spring", stiffness: 320, damping: 28 }, onClick: (e) => e.stopPropagation(), className: "relative max-w-4xl w-full bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden", children: [_jsx("button", { type: "button", onClick: () => setSelected(null), "aria-label": "Close certificate preview", className: "absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-white hover:text-black transition-colors backdrop-blur-md border border-white/15", children: _jsx(X, { className: "w-5 h-5" }) }), _jsx("div", { className: "bg-black max-h-[70vh] flex items-center justify-center overflow-hidden", children: _jsx("img", { src: selected.image, alt: selected.title, className: "w-full max-h-[70vh] object-contain" }) }), _jsx("div", { className: "p-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2", children: _jsxs("div", { children: [_jsxs("span", { className: "text-xs font-bold uppercase tracking-[0.18em] text-cyan-400", children: [selected.issuer, " \u00B7 ", selected.date] }), _jsx("h4", { className: "text-xl font-extrabold mt-1", children: selected.title })] }) })] }) })) })] }));
 };
 export default Achievements;
