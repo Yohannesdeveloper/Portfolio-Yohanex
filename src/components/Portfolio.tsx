@@ -751,7 +751,7 @@ const Portfolio: React.FC = () => {
         {/* Thumbnails Single-Row Marquee Subsection */}
         <div className="mt-24">
           <div className="gsap-portfolio-reveal text-center max-w-2xl mx-auto mb-10">
-            <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-black dark:text-cyan-400">
+            <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-cyan-400 dark:to-blue-400">
               Thumbnails
             </h3>
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
@@ -898,7 +898,7 @@ const Portfolio: React.FC = () => {
               <CreditCard className="w-4 h-4" />
               Print & Identity
             </div>
-            <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-black dark:text-cyan-400">
+            <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-cyan-400 dark:to-blue-400">
               Business Cards
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -920,13 +920,13 @@ const Portfolio: React.FC = () => {
                     tags: ["Brand Identity", "Print Design"],
                   })
                 }
-                className="group relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/15 bg-zinc-950 shadow-xl aspect-[4/3] cursor-pointer"
+                className="group relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/15 bg-white/85 dark:bg-zinc-950 shadow-xl aspect-[4/3] cursor-pointer"
               >
                 <img
                   src={card.src}
                   alt={card.alt}
                   loading="lazy"
-                  className="w-full h-full object-contain bg-zinc-950 transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain bg-gray-50 dark:bg-zinc-950 transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
                   <div>
