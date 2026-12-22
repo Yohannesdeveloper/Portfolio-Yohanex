@@ -80,6 +80,7 @@ const projects = [
         subtitle: "ERP Workspace · v2.4",
         description: "Everything in its place. Sales, stock, purchasing and money — one calm, balanced enterprise workspace featuring real-time ETB balance sheets, inventory tracking, and role-based access.",
         image: "/Images/StrataERP.jpg",
+        link: "https://erp-1st.vercel.app/login",
         category: "ERP",
         tags: ["ERP System", "Finance & ETB", "Inventory", "Workspace UI"],
         highlights: [
