@@ -81,8 +81,8 @@ const SplitText = ({ text, className = "", charClassName = "", effect = "rise", 
         : textAlign === "right"
             ? "text-right"
             : "text-left";
-    return (_jsx("span", { ref: containerRef, className: `inline-block ${alignClass} ${className}`, "aria-label": text, children: wordGroups.map((group, wIdx) => (_jsxs(React.Fragment, { children: [_jsx("span", { className: "inline-block whitespace-nowrap", children: group.chars.map((char, cIdx) => (_jsx("span", { className: mask ? "inline-block overflow-hidden align-top" : "inline-block", children: _jsx("span", { "data-split-item": true, "aria-hidden": "true", className: `inline-block will-change-transform ${hoverEffect === "lift"
-                                ? "transition-transform duration-200 hover:-translate-y-1.5 cursor-default"
-                                : ""} ${charClassName}`, children: char }) }, `${wIdx}-${cIdx}-${char}`))) }), group.hasTrailingSpace && (_jsx("span", { className: "inline-block", "aria-hidden": "true", children: "\u00A0" }))] }, `word-${wIdx}`))) }));
+    return (_jsxs("span", { ref: containerRef, className: `inline-block ${alignClass} ${className}`, children: [_jsx("span", { className: "sr-only", children: text }), wordGroups.map((group, wIdx) => (_jsxs(React.Fragment, { children: [_jsx("span", { className: "inline-block whitespace-nowrap", children: group.chars.map((char, cIdx) => (_jsx("span", { className: mask ? "inline-block overflow-hidden align-top" : "inline-block", children: _jsx("span", { "data-split-item": true, "aria-hidden": "true", className: `inline-block will-change-transform ${hoverEffect === "lift"
+                                    ? "transition-transform duration-200 hover:-translate-y-1.5 cursor-default"
+                                    : ""} ${charClassName}`, children: char }) }, `${wIdx}-${cIdx}-${char}`))) }), group.hasTrailingSpace && (_jsx("span", { className: "inline-block", "aria-hidden": "true", children: "\u00A0" }))] }, `word-${wIdx}`)))] }));
 };
 export default SplitText;

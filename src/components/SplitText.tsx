@@ -140,8 +140,8 @@ const SplitText: React.FC<SplitTextProps> = ({
     <span
       ref={containerRef}
       className={`inline-block ${alignClass} ${className}`}
-      aria-label={text}
     >
+      <span className="sr-only">{text}</span>
       {wordGroups.map((group, wIdx) => (
         <React.Fragment key={`word-${wIdx}`}>
           <span className="inline-block whitespace-nowrap">
