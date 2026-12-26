@@ -115,7 +115,10 @@ const About: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 className="p-6 bg-transparent backdrop-blur-md backdrop-saturate-150 border border-white/25 dark:border-white/15 rounded-2xl shadow-xl flex items-center space-x-4 transition-all"
               >
-                <div className="text-3xl text-pink-500 dark:text-cyan-400">
+                <div
+                  aria-hidden="true"
+                  className="text-3xl text-pink-500 dark:text-cyan-400"
+                >
                   {skill.icon}
                 </div>
                 <div>
@@ -194,6 +197,7 @@ const About: React.FC = () => {
           <a
             href={resumePdf}
             download="YOHANNES_FIKRE_CV.pdf"
+            data-magnetic
             className="inline-block bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-3 rounded-lg shadow-md hover:shadow-lg hover:from-pink-600 hover:to-purple-600 transition"
           >
             📄 Download CV

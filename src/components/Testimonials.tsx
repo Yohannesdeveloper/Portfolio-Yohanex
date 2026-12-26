@@ -69,7 +69,7 @@ const Testimonials: React.FC = () => {
                   className="w-14 h-14 rounded-full object-cover border-2 border-gradient-to-r from-pink-500 to-purple-500"
                 />
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg">{t.name}</h4>
+                  <h3 className="font-semibold text-lg">{t.name}</h3>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     {t.role}
                   </p>

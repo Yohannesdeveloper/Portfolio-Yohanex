@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMagneticButtons } from "./hooks/useMagneticButtons";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import TrustedBy from "./components/TrustedBy";
@@ -16,6 +17,7 @@ import Achievements from "./components/Achievements";
 gsap.registerPlugin(ScrollTrigger);
 const App = () => {
     const [darkMode, setDarkMode] = useState(true);
+    useMagneticButtons();
     useEffect(() => {
         const root = window.document.documentElement;
         if (darkMode) {

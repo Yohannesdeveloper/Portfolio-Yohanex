@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import {
   ArrowUpRight,
+  Bot,
   Clapperboard,
   Cpu,
   CreditCard,
@@ -15,6 +16,8 @@ import {
   Layers,
   LayoutGrid,
   Palette,
+  Radio,
+  Send,
   Sparkles,
   UtensilsCrossed,
   X,
@@ -344,6 +347,53 @@ const businessCards: MediaItem[] = [
   },
 ];
 
+interface ChatbotItem {
+  id: string;
+  title: string;
+  handle: string;
+  url: string;
+  type: "Channel" | "Bot";
+  description: string;
+  tags: string[];
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const chatbots: ChatbotItem[] = [
+  {
+    id: "hustlex-channel",
+    title: "Automated HustleX Channel",
+    handle: "t.me/HustleXeth",
+    url: "https://t.me/HustleXeth",
+    type: "Channel",
+    description:
+      "Automated Telegram channel broadcasting curated freelance gigs, updates, and community opportunities in real time.",
+    tags: ["Telegram Channel", "Auto-Broadcast", "HustleX"],
+    icon: Radio,
+  },
+  {
+    id: "hustlex-applicant-bot",
+    title: "Automated HustleX Applicant Bot",
+    handle: "@HustleXet_bot",
+    url: "https://t.me/HustleXet_bot",
+    type: "Bot",
+    description:
+      "Interactive Telegram bot guiding freelancers and applicants through onboarding, profile setup, and instant job applications.",
+    tags: ["Telegram Bot", "Applicant Flow", "Automation"],
+    icon: Bot,
+  },
+  {
+    id: "hustlex-client-bot",
+    title: "Automated HustleX Client Bot",
+    handle: "@HustleXeth_bot",
+    url: "https://t.me/HustleXeth_bot",
+    type: "Bot",
+    description:
+      "Automated client-facing bot for posting projects, managing requests, and connecting with vetted talent seamlessly.",
+    tags: ["Telegram Bot", "Client Workflow", "HustleX"],
+    icon: Send,
+  },
+];
+
 interface PreviewState {
   title: string;
   subtitle?: string;
@@ -461,6 +511,8 @@ const Portfolio: React.FC = () => {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Visit ${project.title} live site`}
+              data-magnetic
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 dark:from-cyan-500 dark:to-blue-600 text-white text-xs font-semibold shadow-lg hover:scale-105 transition-transform"
             >
               Visit
@@ -474,9 +526,9 @@ const Portfolio: React.FC = () => {
       <div className="p-5 flex-1 flex flex-col justify-between gap-3.5">
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h4 className="text-lg font-bold tracking-tight group-hover:text-pink-600 dark:group-hover:text-cyan-400 transition-colors">
+            <h3 className="text-lg font-bold tracking-tight group-hover:text-pink-600 dark:group-hover:text-cyan-400 transition-colors">
               {project.title}
-            </h4>
+            </h3>
             {project.link && (
               <a
                 href={project.link}
@@ -537,7 +589,7 @@ const Portfolio: React.FC = () => {
         </div>
 
         {/* Centered Icon Category Tabs (Upwork-inspired clean layout) */}
-        <div className="gsap-portfolio-reveal mb-14">
+        <div id="portfolio-websites" className="scroll-mt-28 gsap-portfolio-reveal mb-14">
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7 md:gap-10 border-b border-black/10 dark:border-white/10">
             {CATEGORY_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -690,6 +742,7 @@ const Portfolio: React.FC = () => {
                           href={featuredProject.link}
                           target="_blank"
                           rel="noopener noreferrer"
+                          data-magnetic
                           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-black/15 dark:border-white/20 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                         >
                           Visit Live Site
@@ -749,8 +802,81 @@ const Portfolio: React.FC = () => {
           </motion.div>
         )}
 
+        {/* Chatbots & Automation Subsection */}
+        <div id="portfolio-chatbots" className="scroll-mt-28 mt-24">
+          <div className="gsap-portfolio-reveal text-center max-w-2xl mx-auto mb-12">
+            <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-cyan-400 dark:to-blue-400">
+              Chatbots
+            </h3>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+              Automated Telegram bots and channels engineered for seamless workflows.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {chatbots.map((bot) => {
+              const Icon = bot.icon;
+              return (
+                <article
+                  key={bot.id}
+                  className="group relative flex flex-col justify-between rounded-2xl border border-black/10 dark:border-white/15 bg-white/85 dark:bg-zinc-900/70 backdrop-blur-md shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
+                >
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-pink-500/15 via-purple-500/15 to-indigo-500/15 dark:from-cyan-400/20 dark:to-blue-500/20 border border-pink-500/30 dark:border-cyan-400/30 text-pink-600 dark:text-cyan-300 group-hover:scale-110 transition-transform">
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-black/[0.04] dark:bg-white/[0.07] text-gray-700 dark:text-cyan-300 border border-black/10 dark:border-white/10">
+                          {bot.handle}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h4 className="text-xl font-bold tracking-tight group-hover:text-pink-600 dark:group-hover:text-cyan-400 transition-colors">
+                          {bot.title}
+                        </h4>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                          {bot.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4 pt-2 border-t border-black/5 dark:border-white/10">
+                      <div className="flex flex-wrap gap-1.5">
+                        {bot.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-gray-300"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <a
+                        href={bot.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-magnetic
+                        className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 dark:from-cyan-500 dark:to-blue-600 text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+                      >
+                        Open in Telegram
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Glowing Bottom Accent */}
+                  <div className="h-[2px] w-full bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-blue-500 dark:to-indigo-500 opacity-40 group-hover:opacity-100 transition-opacity duration-300" />
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Thumbnails Single-Row Marquee Subsection */}
-        <div className="mt-24">
+        <div id="portfolio-thumbnails" className="scroll-mt-28 mt-24">
           <div className="gsap-portfolio-reveal text-center max-w-2xl mx-auto mb-10">
             <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 dark:from-cyan-400 dark:via-cyan-400 dark:to-blue-400">
               Thumbnails
@@ -893,7 +1019,7 @@ const Portfolio: React.FC = () => {
         </div>
 
         {/* Business Cards Subsection */}
-        <div className="mt-24">
+        <div id="portfolio-business-cards" className="scroll-mt-28 mt-24">
           <div className="gsap-portfolio-reveal text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-pink-600 dark:text-cyan-400 mb-2">
               <CreditCard className="w-4 h-4" />
@@ -1015,6 +1141,7 @@ const Portfolio: React.FC = () => {
                     href={previewItem.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-magnetic
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold shrink-0 hover:scale-105 transition-transform shadow-lg"
                   >
                     Visit Live Site

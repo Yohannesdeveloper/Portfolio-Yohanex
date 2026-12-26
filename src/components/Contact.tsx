@@ -115,6 +115,7 @@ const Contact: React.FC = () => {
             <button
               type="submit"
               disabled={status === "sending"}
+              data-magnetic
               className="w-full bg-gradient-to-r from-purple-600 to-pink-500 dark:from-cyan-400 dark:to-blue-500 text-white font-bold py-3 rounded-md hover:scale-105 transition-transform disabled:opacity-50"
             >
               {status === "sending" ? "Sending..." : "Send Message"}

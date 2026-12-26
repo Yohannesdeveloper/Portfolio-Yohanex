@@ -11,18 +11,28 @@ import { QRCodeCanvas } from "qrcode.react";
 
 const Footer: React.FC = () => {
   const socialLinks = [
-    { Icon: FaFacebookF, url: "https://www.facebook.com/share/16HeEWft59/" },
-    { Icon: SiX, url: "https://x.com/yohannes_f52782" },
+    {
+      Icon: FaFacebookF,
+      url: "https://www.facebook.com/share/16HeEWft59/",
+      label: "Facebook",
+    },
+    { Icon: SiX, url: "https://x.com/yohannes_f52782", label: "X (Twitter)" },
     {
       Icon: FaLinkedinIn,
       url: "https://www.linkedin.com/in/yohannes-fikre-420822345",
+      label: "LinkedIn",
     },
-    { Icon: FaGithub, url: "https://github.com/Yohannesdeveloper" },
+    {
+      Icon: FaGithub,
+      url: "https://github.com/Yohannesdeveloper",
+      label: "GitHub",
+    },
     {
       Icon: FaInstagram,
       url: "https://www.instagram.com/yohannesfk321",
+      label: "Instagram",
     },
-    { Icon: FaTelegramPlane, url: "https://t.me/Yoni_dev" },
+    { Icon: FaTelegramPlane, url: "https://t.me/Yoni_dev", label: "Telegram" },
   ];
 
   return (
@@ -37,15 +47,16 @@ const Footer: React.FC = () => {
 
         {/* Social icons */}
         <div className="flex flex-wrap justify-center gap-6 text-xl">
-          {socialLinks.map(({ Icon, url }, i) => (
+          {socialLinks.map(({ Icon, url, label }, i) => (
             <a
               key={i}
               href={url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={label}
               className="bg-white dark:bg-black text-black dark:text-white p-3 rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-gradient-to-r from-purple-500 to-pink-500 hover:text-white dark:hover:from-cyan-400 dark:hover:to-blue-500"
             >
-              <Icon />
+              <Icon aria-hidden="true" />
             </a>
           ))}
         </div>
