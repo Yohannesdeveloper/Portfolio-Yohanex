@@ -224,6 +224,17 @@ const projects: ProjectItem[] = [
     ],
   },
   {
+    id: "delphi",
+    title: "Delphi",
+    subtitle: "Live Prediction Exchange",
+    description:
+      "A live trading prediction exchange with ETB market balances, real-time probability history charts, Yes/No share trading, leaderboard rankings, and an integrated automated bot.",
+    image: "/Images/Delphi.jpg",
+    link: "https://delphi-omega-eight.vercel.app/",
+    category: "SaaS",
+    tags: ["Prediction Market", "Trading Bot", "ETB Exchange"],
+  },
+  {
     id: "aspio",
     title: "Aspio",
     description:
@@ -335,6 +346,16 @@ const thumbnails: MediaItem[] = [
 ];
 
 const businessCards: MediaItem[] = [
+  {
+    src: "/Images/BusinessCardHustleXFront.jpg",
+    alt: "HustleX — Front",
+    tag: "Front Face",
+  },
+  {
+    src: "/Images/BusinessCardHustleXBack.jpg",
+    alt: "HustleX — Back",
+    tag: "Back Face",
+  },
   {
     src: "/Images/BusinessCardBrightCafeFront.jpg",
     alt: "Bright Café & Restaurant — Front",

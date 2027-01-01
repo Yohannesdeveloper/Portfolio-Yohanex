@@ -155,6 +155,16 @@ const projects = [
         ],
     },
     {
+        id: "delphi",
+        title: "Delphi",
+        subtitle: "Live Prediction Exchange",
+        description: "A live trading prediction exchange with ETB market balances, real-time probability history charts, Yes/No share trading, leaderboard rankings, and an integrated automated bot.",
+        image: "/Images/Delphi.jpg",
+        link: "https://delphi-omega-eight.vercel.app/",
+        category: "SaaS",
+        tags: ["Prediction Market", "Trading Bot", "ETB Exchange"],
+    },
+    {
         id: "aspio",
         title: "Aspio",
         description: "Aspio is a modern task management platform with real-time collaboration, multi-workspace support, and secure team workflows, built with Next.js and Supabase.",
@@ -254,6 +264,16 @@ const thumbnails = [
     { src: "/Images/Thumbnail 6.jpg", alt: "Thumbnail Design 06", tag: "Editorial", category: "Storytelling" },
 ];
 const businessCards = [
+    {
+        src: "/Images/BusinessCardHustleXFront.jpg",
+        alt: "HustleX — Front",
+        tag: "Front Face",
+    },
+    {
+        src: "/Images/BusinessCardHustleXBack.jpg",
+        alt: "HustleX — Back",
+        tag: "Back Face",
+    },
     {
         src: "/Images/BusinessCardBrightCafeFront.jpg",
         alt: "Bright Café & Restaurant — Front",
